@@ -996,9 +996,10 @@ class GetChatsView(generics.GenericAPIView):
             })
         group_chats = list(filter(lambda x: x.type == 'group', chats))
         for chat in group_chats:
+            key = gen_key(chat.id, salt)
             message = Message.objects.filter(chat=chat.id).order_by('-timestamp').first()
             if message is not None:
-                content = message.content
+                content = decrypt_text(message.content[2:-1].encode('utf-8'), key)
                 sender_name = message.sender_user.username + ': '
                 if message.image and not content:
                     content = 'Фотография'
