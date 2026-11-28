@@ -23,7 +23,6 @@ def search(search_query, page):
         list_results.append({'url': res['url'],
                              'title': res['title'],
                              'favicon_url': 'https://' + res['parsed_url'][1] + '/favicon.ico'})
-    print('Успешно')
     return list_results
 
 
