@@ -91,16 +91,19 @@
                     loadmessages(chatId)
                     getCurrentUser().then(currentUser => {
                         for (user of data.users) {
-                            let name_user = document.getElementById('name_input');
-                            name_user.value = user[0];
-                            chat_user = name_user.value
-                            console.log(data)
+                            console.log(user)
                             if (currentUser.name != user[0] && data.name != 'Избранное') {
+                                let name_user = document.getElementById('name_input');
+                                name_user.value = user[0];
+                                chat_user = name_user.value
                                 let photo = document.getElementById('photoProfile');
                                 photo.src = user[1];
                                 photo.style.width = '150px';
                                 photo.style.height = '150px';
                             } else if (data.name === 'Избранное') {
+                                let name_user = document.getElementById('name_input');
+                                name_user.value = 'Избранное';
+                                chat_user = user[0]
                                 let photo = document.getElementById('photoProfile');
                                 photo.src = data.photo;
                                 photo.style.width = '150px';
