@@ -59,6 +59,24 @@ def video(page, search_query):
     return list_results
 
 
+def science(search_query, page):
+    # Функция поиска в браузере
+    url = f'https://{os.getenv('SEARCH_SERVER')}/search'
+    body = {'q': search_query,
+            'format': 'json',
+            'categories': 'science',
+            'pageno': page}
+    print(body['pageno'])
+    response = requests.post(url, data=body)
+    results = response.json()['results']
+    list_results = []
+    for res in results:
+        list_results.append({'url': res['url'],
+                             'title': res['title'],
+                             'favicon_url': 'https://' + res['parsed_url'][1] + '/favicon.ico'})
+    return list_results
+
+
 def search_by_image(service_request, encoded_image):
     # Функция поиска по фото
     folderid = os.getenv('FOLDERID')
