@@ -1,6 +1,6 @@
 import base64
 from django.shortcuts import render
-from .services import search, image, video, search_by_image
+from .services import search, image, video, science, search_by_image
 
 
 def search_view(request):
@@ -17,7 +17,8 @@ def search_view(request):
         len_results = len(results)
         return render(request, 'search/result.html',
                           {'results': results, 'query': search_query, 'page': page_number, 'total_results': len_results})
-    except Exception:
+    except Exception as e:
+        print('Ошибка: ', e)
         return render(request, 'main/site.html')
 
 
@@ -69,17 +70,16 @@ def search_by_image_view(request):
                         'page': page_number, 'encoded_image': encoded_image, 'section': section})
 
 
-def news_view(request):
+def science_view(request):
     # Функция поиска в браузере
     query = request.GET.get('query', '')
-    print('ПОИСКОВЫЙ ЗАПРОС НОВОСТИ', query)
+    print('ПОИСКОВЫЙ ЗАПРОС НАУКА', query)
     page = request.GET.get('page', 1)  # Текущая страница (по умолчанию 1)
     try:
         page_number = int(page)
     except ValueError:
         page_number = 1
-    news_query = 'Новости' + query
-    results = search(news_query, page_number)
+    results = science(query, page_number)
     len_results = len(results)
     return render(request, 'search/news.html',
                       {'results': results, 'query': query, 'page': page_number, 'total_results': len_results})
